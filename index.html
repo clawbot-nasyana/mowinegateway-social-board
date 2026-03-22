@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mo Wine Gateway — Social Concepts Board</title>
+  <meta name="description" content="Social media concepts board for Mo Wine Gateway" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(10, 24, 44, 0.76);
+      --panel-solid: #0c1c33;
+      --text: #ecf6ff;
+      --muted: #9bb7d3;
+      --line: rgba(255,255,255,0.1);
+      --primary: #0066FF;
+      --secondary: #00CC66;
+      --accent: #33FF99;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --max: 1440px;
+      --heading: 'Raleway', sans-serif;
+      --body: 'Raleway', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(0,102,255,0.28), transparent 33%),
+        radial-gradient(circle at top right, rgba(51,255,153,0.18), transparent 28%),
+        linear-gradient(180deg, #08111d 0%, #06101b 50%, #050c14 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(12, 28, 51, 0.96), rgba(9, 21, 38, 0.92));
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+      isolation: isolate;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    .hero-card::before {
+      width: 320px;
+      height: 320px;
+      top: -120px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(0,102,255,0.38), transparent 70%);
+    }
+
+    .hero-card::after {
+      width: 240px;
+      height: 240px;
+      bottom: -90px;
+      left: -40px;
+      background: radial-gradient(circle, rgba(0,204,102,0.18), transparent 70%);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--heading);
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 66px);
+      max-width: 12ch;
+      margin: 10px 0 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .lede {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: #d4e7fa;
+      max-width: 64ch;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .meta {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(24px, 4vw, 34px);
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 5;
+      margin: 18px auto 28px;
+      width: min(calc(100% - 32px), var(--max));
+      backdrop-filter: blur(18px);
+      background: rgba(8, 17, 29, 0.72);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filters, .ratio-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button.chip {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 180ms ease;
+    }
+
+    button.chip:hover { transform: translateY(-1px); }
+    button.chip.active {
+      background: linear-gradient(135deg, var(--primary), #2d85ff);
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(0,102,255,0.3);
+    }
+
+    .search {
+      min-width: min(100%, 320px);
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .search input::placeholder { color: #98b2cb; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+
+    .board-grid {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto 42px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(15, 31, 56, 0.92), rgba(8, 19, 35, 0.96));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      transition: transform 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    .post-preview {
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .instagram {
+      width: 100%;
+      max-width: 420px;
+      background: #f8fbff;
+      color: #10243b;
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    }
+
+    .instagram.four-five { aspect-ratio: 4 / 5; }
+    .instagram.square { aspect-ratio: 1 / 1; }
+
+    .ig-head, .ig-actions, .ig-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ig-head { margin-bottom: 14px; }
+    .ig-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .ig-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 7px;
+    }
+
+    .visual {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      height: calc(100% - 86px);
+      min-height: 300px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.16), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,0.14), transparent 28%);
+      pointer-events: none;
+    }
+
+    .visual.educational {
+      background: linear-gradient(150deg, #0b2542 0%, #0066FF 58%, #1a7ef7 100%);
+    }
+    .visual.promotional {
+      background: linear-gradient(145deg, #00a85a 0%, #00CC66 40%, #0066FF 100%);
+    }
+    .visual.lifestyle {
+      background: linear-gradient(160deg, #14243b 0%, #27496d 40%, #33FF99 130%);
+    }
+
+    .ratio-badge, .variety-badge, .id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .visual h3 {
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+      margin: 18px 0 10px;
+    }
+
+    .hook {
+      font-size: 17px;
+      font-weight: 700;
+      max-width: 24ch;
+      line-height: 1.35;
+      color: rgba(255,255,255,0.94);
+    }
+
+    .mini-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mini-panel {
+      padding: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      min-height: 84px;
+    }
+
+    .mini-panel strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      opacity: 0.85;
+    }
+
+    .mini-panel span {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    .ig-actions {
+      margin: 14px 2px 10px;
+      font-size: 20px;
+    }
+
+    .ig-footer {
+      gap: 10px;
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .caption {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #264461;
+    }
+
+    .caption strong { color: #12283f; }
+
+    .hashtags {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .details {
+      padding: 24px 24px 22px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-top .group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .details h4 {
+      font-size: clamp(28px, 3vw, 38px);
+      letter-spacing: -0.04em;
+    }
+
+    .body-copy {
+      color: #d4e3f4;
+      line-height: 1.72;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .detail-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 116px;
+    }
+
+    .detail-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-box span {
+      color: #e7f1fb;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .footer {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto 34px;
+      padding: 24px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto 40px;
+      padding: 28px;
+      text-align: center;
+      border: 1px dashed rgba(255,255,255,0.14);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      display: none;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-copy,
+      .card-shell {
+        grid-template-columns: 1fr;
+      }
+      .details { padding: 0 24px 24px; }
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .board-grid { grid-template-columns: repeat(1, minmax(0,1fr)); }
+      .card { grid-column: span 1; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 22px; border-radius: 26px; }
+      .brand-mark { width: 56px; height: 56px; border-radius: 16px; }
+      .meta-grid, .detail-grid, .mini-panels { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .toolbar { padding: 12px; }
+      .post-preview { padding: 14px; }
+      .details { padding: 0 18px 18px; }
+      .instagram { padding: 12px; border-radius: 24px; }
+      .visual { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-card">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="https://www.svgrepo.com/show/530598/building.svg" alt="Mo Wine Gateway logo" />
+          </div>
+          <div>
+            <div class="eyebrow">Social concepts board</div>
+            <div style="font-size:14px;color:var(--muted);margin-top:6px;">mowinegateway.com</div>
+          </div>
+        </div>
+        <a class="chip-link" href="#board" style="padding:12px 16px;border-radius:999px;background:linear-gradient(135deg,var(--secondary),var(--accent));color:#082032;font-weight:800;box-shadow:0 10px 24px rgba(51,255,153,.18);">Jump to concepts ↓</a>
+      </div>
+
+      <div class="hero-copy">
+        <div>
+          <div class="eyebrow">Brand system</div>
+          <h1>Mo Wine Gateway</h1>
+          <p class="lede">
+            A premium concept board designed around secure, climate-controlled wine storage. The collection balances education, promotion, and lifestyle storytelling — built to feel polished, trustworthy, and aspirational.
+          </p>
+        </div>
+        <div class="meta-grid">
+          <div class="meta"><div class="meta-label">Primary</div><div class="meta-value">#0066FF</div></div>
+          <div class="meta"><div class="meta-label">Secondary</div><div class="meta-value">#00CC66</div></div>
+          <div class="meta"><div class="meta-label">Accent</div><div class="meta-value">#33FF99</div></div>
+          <div class="meta"><div class="meta-label">Typography</div><div class="meta-value">Raleway / Raleway</div></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>8</strong><span>Total concepts</span></div>
+        <div class="stat"><strong>3</strong><span>Educational / Promotional / Lifestyle</span></div>
+        <div class="stat"><strong>4</strong><span>Square posts</span></div>
+        <div class="stat"><strong>4</strong><span>4:5 portrait posts</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="varietyFilters"></div>
+    <div class="ratio-filters" id="ratioFilters"></div>
+    <label class="search"><input id="searchInput" type="search" placeholder="Search titles, hooks, CTAs, hashtags..." /></label>
+  </div>
+
+  <main id="board">
+    <section class="shell" style="margin-bottom: 18px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Concept library</div>
+          <h2 style="font-size:clamp(28px,4vw,42px);margin-top:8px;">Campaign-ready post directions</h2>
+          <p>Each tile pairs a styled visual mockup with production notes, copy direction, CTA guidance, and hashtags. Filters let you sort by content variety or aspect ratio.</p>
+        </div>
+        <div style="color:var(--muted);font-weight:700;font-size:14px;">Generated 2026-03-22</div>
+      </div>
+    </section>
+
+    <section class="board-grid" id="cards"></section>
+    <div class="empty" id="emptyState">No concepts match the current filters.</div>
+  </main>
+
+  <footer class="footer">
+    <div>Built for <strong style="color:#fff;">Mo Wine Gateway</strong> — premium wine storage social board.</div>
+    <div>Ratios: 1:1 · 4:5 · Brand colors integrated throughout</div>
+  </footer>
+
+  <script>
+    const concepts = [
+      {
+        id: 'mwg-001', variety: 'educational', title: 'Wine Storage 101', hook: 'Stop ruining your wine! 🍷',
+        body: 'Temperature, humidity, and light — the holy trinity of wine storage. Most people store wine wrong without even knowing it. Here\'s what you need to know to protect your investment and enjoy every bottle at its best.',
+        visualDescription: 'Split-screen comparison: wine stored properly in a climate-controlled unit vs. wine damaged by heat/light on a kitchen counter. Clean, professional photography with the Mo Wine Gateway blue accent.',
+        cta: 'Learn more about our climate-controlled units', hashtags: ['#WineStorage', '#WineTips', '#MoWineGateway', '#WineEducation'], ratio: '1:1'
+      },
+      {
+        id: 'mwg-002', variety: 'promotional', title: 'Grand Opening Special', hook: 'Your wine collection deserves better 🏢',
+        body: 'New clients get 50% off their first 3 months! Our state-of-the-art facility features 24/7 access, climate control, and top-tier security. Limited units available — reserve yours today.',
+        visualDescription: 'Bold graphic with the Mo Wine Gateway building exterior at golden hour, overlaid with “50% OFF” in large, eye-catching typography. Primary blue (#0066FF) background with secondary green (#00CC66) accent for the discount badge.',
+        cta: 'Claim your discount — link in bio', hashtags: ['#WineStorage', '#SpecialOffer', '#MoWineGateway', '#GrandOpening'], ratio: '4:5'
+      },
+      {
+        id: 'mwg-003', variety: 'lifestyle', title: 'The Collector\'s Journey', hook: 'From 5 bottles to 500 🍾',
+        body: 'Every great collection starts somewhere. Meet James, who began with a few bottles in his apartment closet and now stores over 500 rare vintages with us. “Mo Wine Gateway gave me the confidence to grow my collection without worry.”',
+        visualDescription: 'Candid photo of a sophisticated collector examining a rare wine bottle in our facility, warm lighting, shelves of wine in soft focus background. Lifestyle photography feel with human connection.',
+        cta: 'Start your collection journey', hashtags: ['#WineCollector', '#WineLife', '#MoWineGateway', '#WineCommunity'], ratio: '4:5'
+      },
+      {
+        id: 'mwg-004', variety: 'educational', title: 'Humidity Matters', hook: 'Why 70% humidity is the sweet spot 📊',
+        body: 'Too dry? Corks shrink and let air in. Too humid? Labels mold and peel. We maintain perfect 70% humidity to keep your wine in optimal condition. It\'s science, and we\'ve mastered it.',
+        visualDescription: 'Infographic-style visual showing a humidity gauge at 70%, with icons illustrating the problems of too dry (shrunken cork) vs. too humid (moldy label). Clean, modern design with brand colors.',
+        cta: 'See our climate specifications', hashtags: ['#WineScience', '#WineCare', '#MoWineGateway', '#WineStorageTips'], ratio: '1:1'
+      },
+      {
+        id: 'mwg-005', variety: 'promotional', title: 'Referral Rewards', hook: 'Share the love, earn free months 💙',
+        body: 'Love your wine storage? Refer a friend and you both get a free month! There\'s no limit to how many friends you can refer. The more you share, the more you save.',
+        visualDescription: 'Two wine glasses clinking together with sparkles/celebration elements. Split design showing “You” and “Friend” each getting a free month. Bright, celebratory colors with brand accent (#33FF99).',
+        cta: 'Get your referral code', hashtags: ['#ReferralProgram', '#WineFriends', '#MoWineGateway', '#SaveMoney'], ratio: '1:1'
+      },
+      {
+        id: 'mwg-006', variety: 'lifestyle', title: 'Weekend Wine Run', hook: 'Saturday morning ritual 🌅',
+        body: 'There\'s something special about visiting your collection on a quiet Saturday morning. Selecting the perfect bottle for tonight\'s dinner. It\'s not just storage — it\'s part of the wine experience.',
+        visualDescription: 'Atmospheric shot of a customer walking through the facility early morning, soft natural light streaming through windows, holding a carefully selected bottle. Warm, inviting, aspirational mood.',
+        cta: 'Experience the difference', hashtags: ['#WineLifestyle', '#WeekendVibes', '#MoWineGateway', '#WineMoments'], ratio: '4:5'
+      },
+      {
+        id: 'mwg-007', variety: 'educational', title: 'Security You Can Trust', hook: 'Your collection is priceless 🔒',
+        body: '24/7 surveillance, biometric access, individual unit alarms, and comprehensive insurance options. We treat your wine like the valuable investment it is. Sleep soundly knowing your collection is protected.',
+        visualDescription: 'Modern security visualization — sleek security camera, fingerprint scanner, and lock icons arranged in a grid. Professional, trustworthy aesthetic with dark blue tones and green security accents.',
+        cta: 'Learn about our security features', hashtags: ['#WineSecurity', '#PeaceOfMind', '#MoWineGateway', '#Protected'], ratio: '1:1'
+      },
+      {
+        id: 'mwg-008', variety: 'promotional', title: 'Holiday Gift Special', hook: 'The gift every wine lover needs 🎁',
+        body: 'Give the gift of perfect wine storage this holiday season. Gift cards available in any amount — the perfect present for the collector who has everything (except proper storage).',
+        visualDescription: 'Elegant gift card or gift box design with wine bottle silhouette, festive but sophisticated holiday elements (subtle gold accents, ribbon). Clean typography with brand colors adapted for seasonal warmth.',
+        cta: 'Purchase gift cards', hashtags: ['#WineGifts', '#HolidaySpecial', '#MoWineGateway', '#GiftIdeas'], ratio: '4:5'
+      }
+    ];
+
+    const cardsEl = document.getElementById('cards');
+    const varietyFiltersEl = document.getElementById('varietyFilters');
+    const ratioFiltersEl = document.getElementById('ratioFilters');
+    const searchInput = document.getElementById('searchInput');
+    const emptyState = document.getElementById('emptyState');
+
+    const state = {
+      variety: 'all',
+      ratio: 'all',
+      query: ''
+    };
+
+    const varieties = ['all', ...new Set(concepts.map(c => c.variety))];
+    const ratios = ['all', ...new Set(concepts.map(c => c.ratio))];
+
+    function labelCase(value) {
+      if (value === 'all') return 'All';
+      return value.replace(/(^|\s|[-_/])(\w)/g, (_, a, b) => (a === '-' ? ' ' : a) + b.toUpperCase());
+    }
+
+    function makeChip(value, group, current, onClick) {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (value === current ? ' active' : '');
+      btn.textContent = labelCase(value);
+      btn.type = 'button';
+      btn.addEventListener('click', () => onClick(value));
+      group.appendChild(btn);
+    }
+
+    function renderFilters() {
+      varietyFiltersEl.innerHTML = '';
+      ratioFiltersEl.innerHTML = '';
+      varieties.forEach(value => makeChip(value, varietyFiltersEl, state.variety, value => { state.variety = value; renderFilters(); renderCards(); }));
+      ratios.forEach(value => makeChip(value, ratioFiltersEl, state.ratio, value => { state.ratio = value; renderFilters(); renderCards(); }));
+    }
+
+    function getVisualPanels(concept) {
+      if (concept.variety === 'educational') {
+        return `
+          <div class="mini-panels">
+            <div class="mini-panel"><strong>What to show</strong><span>Before/after storage comparison, humidity or temp indicator, crisp explainer graphic.</span></div>
+            <div class="mini-panel"><strong>Design mood</strong><span>Precise, trustworthy, premium, and clean with strong blue-led information hierarchy.</span></div>
+          </div>`;
+      }
+      if (concept.variety === 'promotional') {
+        return `
+          <div class="mini-panels">
+            <div class="mini-panel"><strong>Conversion cue</strong><span>Lead with the offer, add urgency, and make the CTA impossible to miss.</span></div>
+            <div class="mini-panel"><strong>Design mood</strong><span>High-contrast, celebratory, polished promo energy with bold highlight treatments.</span></div>
+          </div>`;
+      }
+      return `
+        <div class="mini-panels">
+          <div class="mini-panel"><strong>Story angle</strong><span>Human-centered moment, atmosphere, and aspiration over hard-sell messaging.</span></div>
+          <div class="mini-panel"><strong>Design mood</strong><span>Warm, elevated, editorial, and experiential with more breathing room.</span></div>
+        </div>`;
+    }
+
+    function renderCards() {
+      cardsEl.innerHTML = '';
+      const query = state.query.trim().toLowerCase();
+
+      const filtered = concepts.filter(concept => {
+        const matchesVariety = state.variety === 'all' || concept.variety === state.variety;
+        const matchesRatio = state.ratio === 'all' || concept.ratio === state.ratio;
+        const haystack = [
+          concept.id,
+          concept.variety,
+          concept.title,
+          concept.hook,
+          concept.body,
+          concept.visualDescription,
+          concept.cta,
+          concept.hashtags.join(' ')
+        ].join(' ').toLowerCase();
+        const matchesQuery = !query || haystack.includes(query);
+        return matchesVariety && matchesRatio && matchesQuery;
+      });
+
+      filtered.forEach(concept => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const ratioClass = concept.ratio === '4:5' ? 'four-five' : 'square';
+        const hashtags = concept.hashtags.join(' ');
+
+        card.innerHTML = `
+          <div class="card-shell">
+            <div class="post-preview">
+              <div class="instagram ${ratioClass}">
+                <div class="ig-head">
+                  <div class="ig-user">
+                    <div class="ig-avatar"><img src="https://www.svgrepo.com/show/530598/building.svg" alt="" /></div>
+                    <div>
+                      <div>mowinegateway</div>
+                      <div style="font-size:11px;color:#567392;font-weight:700;">Premium storage</div>
+                    </div>
+                  </div>
+                  <div style="font-size:18px;color:#67829b;">•••</div>
+                </div>
+                <div class="visual ${concept.variety}">
+                  <div>
+                    <div class="visual-top">
+                      <span class="variety-badge">${concept.variety}</span>
+                      <span class="ratio-badge">${concept.ratio}</span>
+                    </div>
+                    <h3>${concept.title}</h3>
+                    <div class="hook">${concept.hook}</div>
+                    ${getVisualPanels(concept)}
+                  </div>
+                  <div class="cta-bar">
+                    <span>${concept.cta}</span>
+                    <span>→</span>
+                  </div>
+                </div>
+                <div class="ig-actions">
+                  <span>♡</span>
+                  <span>✳</span>
+                  <span>↗</span>
+                  <span style="margin-left:auto; font-size:18px;">🔖</span>
+                </div>
+                <div class="ig-footer">
+                  <div class="caption"><strong>mowinegateway</strong> ${concept.body}</div>
+                  <div class="caption hashtags">${hashtags}</div>
+                </div>
+              </div>
+            </div>
+            <div class="details">
+              <div class="detail-top">
+                <div class="group">
+                  <span class="id-badge">${concept.id}</span>
+                  <span class="variety-badge">${concept.variety}</span>
+                  <span class="ratio-badge">${concept.ratio}</span>
+                </div>
+              </div>
+              <div>
+                <div class="eyebrow">Concept summary</div>
+                <h4>${concept.title}</h4>
+              </div>
+              <p class="body-copy">${concept.body}</p>
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <strong>Hook</strong>
+                  <span>${concept.hook}</span>
+                </div>
+                <div class="detail-box">
+                  <strong>Call to action</strong>
+                  <span>${concept.cta}</span>
+                </div>
+                <div class="detail-box">
+                  <strong>Visual direction</strong>
+                  <span>${concept.visualDescription}</span>
+                </div>
+                <div class="detail-box">
+                  <strong>Hashtags</strong>
+                  <span>${hashtags}</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+
+        cardsEl.appendChild(card);
+      });
+
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', event => {
+      state.query = event.target.value;
+      renderCards();
+    });
+
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>
